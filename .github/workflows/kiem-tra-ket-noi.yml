@@ -1,0 +1,19 @@
+
+name: Kiem tra ket noi website Yen Hoa
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Kiem tra Google
+        run: curl -IL --max-time 20 https://www.google.com/
+
+      - name: Kiem tra website Yen Hoa
+        run: curl -vL --max-time 60 -o /dev/null https://yenhoa.hanoi.gov.vn/
