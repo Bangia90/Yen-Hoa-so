@@ -1,42 +1,47 @@
-# YÊN HÒA SỐ – PWA 1.0
+# YÊN HÒA SỐ – PWA 2.0 (bản thử nghiệm)
 
-Bản thử nghiệm, chưa phải ứng dụng được UBND phường phê duyệt. Không thu thập dữ liệu cá nhân, không có tài khoản người dùng, cơ sở dữ liệu máy chủ hoặc trang quản trị trực tuyến. Chỉ đăng nội dung được phép công khai.
+Giữ nguyên giao diện, 9 chuyên mục, địa chỉ ứng dụng và biểu tượng bản 1.0. Thêm đồng bộ nguồn công khai Google Sheets, cấu hình My Maps qua bảng dữ liệu, tìm kiếm nội dung, nút cập nhật, trạng thái đồng bộ và trang trợ giúp cấu hình. Không phải ứng dụng chính thức của UBND phường khi chưa được phê duyệt.
 
-## 1. Đưa lên GitHub Pages
-1. Giải nén ZIP. Tạo repository công khai tên `yen-hoa-so` trên https://github.com/new.
-2. Upload tất cả các tệp nằm trong ZIP vào **thư mục gốc** của repository (không upload nguyên ZIP). Commit changes.
-3. Settings → Pages → Build and deployment → Deploy from a branch → main → / (root) → Save.
-4. Khi GitHub báo triển khai thành công, mở `https://TEN-TAI-KHOAN.github.io/yen-hoa-so/`. HTTPS là điều kiện cần để service worker hoạt động (trừ localhost).
-5. Android: mở Chrome, menu → Cài đặt ứng dụng/Thêm vào màn hình chính. iPhone: mở Safari, Chia sẻ → Thêm vào màn hình chính, bật Mở dưới dạng ứng dụng web nếu có.
+## A. Nâng cấp repository hiện tại
+1. Giải nén ZIP và chọn toàn bộ tệp bên trong (không tải nguyên ZIP, không tạo thư mục con).
+2. Mở https://github.com/bangia90/Yen-Hoa-so/upload/main, kéo các tệp vào trang, Commit changes. Các tệp trùng tên được cập nhật. Không tạo repository mới, không đổi Settings → Pages.
+3. Kiểm tra Actions → pages build and deployment; khi thành công mở https://bangia90.github.io/Yen-Hoa-so/ . Nếu vẫn thấy bản 1.0, tải lại trang, trên điện thoại đóng và mở app. Kiểm tra dòng trạng thái đồng bộ và phiên bản 2.0 ở cuối trang.
+4. Nếu cần quay về bản cũ, khôi phục commit trước đó trên GitHub.
 
-## 2. Chỉnh sửa nội dung
-- `data.js`: nội dung tin, học liệu, văn bản, địa điểm, liên hệ, các link chính thức. Sửa các chuỗi trong dấu nháy, thêm phần tử cùng cấu trúc. Các bài tin hiện được chọn lọc thủ công, không tự đồng bộ.
-- `style.css`: bố cục và màu sắc. `app.js`: chức năng và điều hướng. `index.html`: khung ứng dụng.
-- `icon-192.png`, `icon-512.png`: biểu tượng tạm thiết kế riêng, không phải biểu trưng chính thức.
-- `manifest.webmanifest`, `sw.js`: cấu hình cài đặt và bộ nhớ đệm. Khi phát hành bản mới, đổi tên CACHE trong `sw.js` (ví dụ `yen-hoa-so-v1.0.1`).
+## B. Kết nối Google Sheets (chỉ một lần)
+1. Mở https://bangia90.github.io/Yen-Hoa-so/admin.html hoặc liên kết Cấu hình nguồn dữ liệu cuối trang.
+2. Tải bảng mẫu `du-lieu-mau.csv`. Mở https://sheets.google.com/ tạo bảng tính trống, đặt tên Yên Hòa Số – Nội dung công khai.
+3. Tệp (File) → Nhập (Import) → Tải lên (Upload) → chọn CSV. Chọn thay thế trang tính, dấu phân cách dấu phẩy hoặc tự động. Bỏ chọn chuyển đổi văn bản thành số, ngày tháng và công thức nếu có. Giữ nguyên dòng tiêu đề, số điện thoại có 0 đầu.
+4. Tệp → Chia sẻ → Xuất bản lên web (Publish to web). Chọn đúng tab chứa nội dung, CSV (Comma-separated values), nhấn Xuất bản và bật tự động xuất bản lại khi thay đổi. Link có dạng https://docs.google.com/spreadsheets/d/e/.../pub?gid=0&single=true&output=csv. Nếu cơ quan chặn xuất bản công khai, cần quản trị viên phê duyệt hoặc dùng dữ liệu tĩnh; không đổi quyền trái quy định.
+5. Dán link CSV vào admin.html; link chỉnh sửa là tùy chọn, không thay thế link CSV. Bấm Kiểm tra kết nối. Nếu báo thành công, Tải config.js.
+6. Chỉ upload file config.js mới vào gốc repository và Commit changes. Sau khi Pages triển khai, app sẽ tải dữ liệu. Người dùng không cần cài lại.
+7. Sau đó chỉnh nội dung ngay trên Google Sheets. Ứng dụng tải khi mở, khi trở lại foreground, khi có mạng lại, khi nhấn Cập nhật, và mỗi 5 phút lúc đang mở. Google có thể xuất bản chậm vài phút; không đảm bảo thời gian thực. Khi lỗi mạng/CSV, app dùng bản đồng bộ hợp lệ gần nhất trên thiết bị, hoặc dữ liệu khởi tạo nếu chưa từng đồng bộ. Nếu cần gỡ nội dung khẩn cấp phải lưu ý bộ nhớ ngoại tuyến có thể còn bản cũ. Không đưa thông tin cần thu hồi bí mật lên app.
 
-### Thêm điểm trên bản đồ
-Trong `data.js`, thêm vào mảng `support`, `heritage` hoặc `shopping`:
-```js
-{name:'Tên điểm đã xác minh',address:'Địa chỉ đã xác minh, Hà Nội',description:'Thông tin đã được duyệt',source:'https://...'}
-```
-Có thể bổ sung `query` (từ khóa địa điểm chính xác) và `placeId` (Google Place ID đã xác minh). Mặc định mỗi điểm có bản đồ tìm kiếm theo tên/địa chỉ, mở Google Maps và chỉ đường; không tự đặt tọa độ. Bản đồ nhúng có thể phụ thuộc Google, kết nối mạng và trình duyệt, nên luôn có liên kết mở ngoài.
+## C. Cách nhập dữ liệu
+Mỗi dòng là một mục; giữ nguyên tên các cột, không nhập nội dung nhạy cảm kể cả status=draft/hidden (CSV công khai toàn bộ). `published` hiển thị, `hidden`/`draft` không hiện trên app nhưng KHÔNG phải bảo mật. Hãy lưu bản nháp nội bộ ở bảng riêng không xuất bản. Không được dùng app làm nơi xử lý hồ sơ hành chính hoặc lưu thông tin cá nhân.
 
-### Bản đồ tổng hợp nhiều ghim (Google My Maps)
-1. Truy cập https://www.google.com/mymaps, tạo 3 bản đồ hoặc 3 bản đồ chuyên đề riêng: điểm hỗ trợ số, di tích, mua sắm.
-2. Thêm các ghim từ danh sách tọa độ đã kiểm tra, chọn chế độ chia sẻ công khai phù hợp.
-3. Chọn Nhúng vào trang web, lấy URL trong thuộc tính `src` của iframe, dạng `https://www.google.com/maps/d/embed?mid=...`.
-4. Dán URL vào `maps.support`, `maps.heritage` hoặc `maps.shopping` trong `data.js`. App tự chuyển sang bản đồ tổng hợp; danh sách và nút chỉ đường vẫn hoạt động. Khi có bản đồ tổng hợp, nút chọn điểm không đổi ghim trong iframe My Maps; người dùng chọn trực tiếp trên bản đồ hoặc dùng nút chỉ đường.
-5. Không đưa vị trí nhạy cảm hoặc dữ liệu cá nhân lên bản đồ công khai. Chỉ công bố điểm đã được cơ quan xác nhận. Bản mẫu chỉ có một số điểm khởi tạo, chưa phải danh sách đầy đủ.
+| category | Ý nghĩa | Cột cần điền |
+|---|---|---|
+| news | Tin tức | id, title, tag, date, text, url |
+| learning | Học liệu | id, title, tag, text, steps (các bước ngăn bằng dấu `\|`), url, file (PDF/video công khai nếu có) |
+| business | Hỗ trợ hộ kinh doanh, doanh nghiệp | id, title, text, url/file |
+| policy | Văn bản – Chính sách | id, title, date, text, url/file |
+| support | Điểm hỗ trợ số | id, title (tên), address, text, source; query/placeId nếu đã xác minh |
+| heritage | Di tích | như support |
+| shopping | Trung tâm thương mại, siêu thị | như support |
+| contact | Liên hệ | id=ubnd, title, address, phone, displayPhone, email, source; chỉ 1 dòng published |
+| map | Bản đồ tổng hợp | id=support/heritage/shopping, title, url (link nhúng), status=published |
 
-### Học liệu và văn bản
-Thêm phần tử mới trong `learning` với `id` duy nhất (chữ không dấu và gạch ngang), `title`, `tag`, `text`, `steps` (mảng chuỗi), `url` nếu có nguồn và `file` nếu có liên kết HTTPS trực tiếp tới tài liệu PDF. Chỉ chia sẻ tài liệu được phép công khai. Mảng `policy` và `business` dùng `title`, `text`, `url`. Bản mẫu không tự kết luận điều kiện hưởng chính sách.
+- Cột `status` và `id` bắt buộc; id duy nhất trong từng category, chỉ chữ không dấu/số/gạch ngang/gạch dưới. Mỗi URL nếu điền phải HTTPS. Thêm dòng mới dưới dòng cuối, giữ nguyên thứ tự cột. App hiển thị theo thứ tự trong bảng, 3 tin đầu là tin nổi bật. Kéo tin mới lên đầu nhóm news. Các nhóm nội dung được thay thế hoàn toàn bằng bản CSV hợp lệ; nếu không có dòng published thì nhóm trống. Nếu không có contact published thì giữ thông tin liên hệ mặc định.
+- Dữ liệu nguồn từ v1 được giữ làm khởi tạo và trong bảng mẫu. Rà soát lại mọi địa chỉ, điện thoại, nguồn, thời gian, tính pháp lý trước khi công bố chính thức; các học liệu ngắn là nội dung tham khảo chưa thẩm định. Không tự thêm số liệu hay địa điểm mới.
+- Dịch vụ công vẫn dẫn tới https://dichvucong.gov.vn/. Tin tức chưa tự lấy từ website phường, chỉ cập nhật theo bảng và có liên kết đến trang chính thức. Chưa tích hợp RSS/API, thông báo đẩy, phân tích lượt truy cập, tài khoản người dân hay tải PDF lên máy chủ. Có thể dán link PDF công khai vào cột file.
 
-## 3. Kiểm tra trước khi công khai
-- Kiểm tra bản đồ từng địa điểm, vị trí thực tế, số điện thoại và các URL; bổ sung danh sách các điểm hỗ trợ số cộng đồng, các di tích và cơ sở mua sắm đã được xác minh.
-- Kiểm tra nội dung học liệu, thông tin pháp lý, bản quyền và thẩm quyền công bố; không dùng danh nghĩa chính thức nếu chưa được chấp thuận.
-- Kiểm thử trên Android, iPhone, máy tính; mở thử bản đồ và dịch vụ công. Bản đồ và liên kết ngoài yêu cầu Internet. Dữ liệu nội bộ, định danh, hồ sơ dịch vụ công không được lưu trong mã nguồn.
-- Không có tự động cập nhật tin, thông báo đẩy, nhận hồ sơ hoặc hệ thống đăng nhập trong phiên bản này. App dẫn sang hệ thống chính thức thay vì xử lý hồ sơ.
+## D. Bản đồ nhiều ghim
+Tạo 3 bản đồ ở https://www.google.com/mymaps. Thêm địa chỉ/toạ độ đã xác nhận, công khai phù hợp, chọn Nhúng vào trang web, lấy URL src dạng https://www.google.com/maps/d/embed?mid=... . Trong bảng mẫu có 3 dòng category=map, điền URL tương ứng vào cột url và đổi status thành published. Khi không có My Maps, app dùng bản đồ từng địa điểm. Bản đồ và liên kết ngoài cần Internet; không tự gắn ghim ước đoán. Bản đồ nhúng có thể gửi yêu cầu tới Google theo chính sách của Google.
 
-## 4. Nguồn
-Các URL nguồn được ghi ngay trong `data.js` và hiển thị ở các chuyên mục có liên kết. Địa chỉ, điện thoại, email UBND phường lấy từ https://yenhoa.hanoi.gov.vn/tong-quan-ve-phuong-yen-hoa. Cổng dịch vụ công: https://dichvucong.gov.vn/. Học liệu ngắn là nội dung tham khảo tự biên soạn, cần thẩm định trước khi sử dụng chính thức.
+## E. Kiểm tra lỗi
+- Nếu CSV không đọc được: kiểm tra đúng link Xuất bản CSV, mở link trong cửa sổ ẩn danh, xem có yêu cầu đăng nhập hay lỗi mạng/CORS không. Đừng bật quyền chỉnh sửa công khai. Kiểm tra tiêu đề cột và lỗi dòng trong admin.html. Nếu môi trường Google không cho phép đọc công khai từ trình duyệt, tiếp tục dùng dữ liệu tĩnh hoặc thiết lập backend được cơ quan phê duyệt.
+- Nếu không thấy bản 2.0: kiểm tra Actions, file index.html và sw.js ở thư mục gốc; tải lại app. Service worker mới thay bộ nhớ đệm phiên bản cũ.
+- Chỉ người có quyền Google Sheets được sửa bảng, chỉ người có quyền GitHub được cập nhật config.js. admin.html là công cụ cấu hình công khai, không phải trang quản trị bảo mật. Không nhúng token/khóa API vào mã nguồn.
+
+Tài liệu Google: https://support.google.com/docs/answer/183965 ; GitHub: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
