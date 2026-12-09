@@ -5,7 +5,7 @@ window.YHSync = (()=>{
  const maps=['support','heritage','shopping'];
  const fields=['category','id','status','title','tag','date','text','url','file','steps','address','query','placeId','source','phone','displayPhone','email'];
  const clone=x=>JSON.parse(JSON.stringify(x));
- function newsImage(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&(u.hostname==='hanoi.gov.vn'||u.hostname.endsWith('.hanoi.gov.vn'))?u.href:''}catch{return ''}}
+ function newsImage(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&(u.hostname==='hanoi.gov.vn'||u.hostname.endsWith('.hanoi.gov.vn')||u.hostname==='sqhx-hanoi.mediacdn.vn')?u.href:''}catch{return ''}}
  function newsStamp(v){return /^sync:\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v)&&Number.isFinite(Date.parse(v.slice(5)))?v.slice(5):''}
  function https(v){if(!v)return '';try{const u=new URL(v);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}throw Error('Liên kết phải là HTTPS hợp lệ: '+v.slice(0,100))}
  function csvURL(v){const u=new URL(https(v));if(u.hostname!=='docs.google.com'||!/^\/spreadsheets\/d\/e\/[\w-]+\/pub$/.test(u.pathname)||u.searchParams.get('output')!=='csv')throw Error('Cần URL CSV từ File → Share → Publish to web (không phải link chỉnh sửa).');return u.href}
